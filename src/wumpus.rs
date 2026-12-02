@@ -1,9 +1,5 @@
 // Hunt the Wumpus: an 8-room cube, one pit, one bat room, one Wumpus. Provided code.
 //
-// TODO (Lab 14): refactor this into a 20-room cave stored as a table, with two pits and
-// two bat rooms.
-// TODO: remove the next line once every item below is used.
-#![allow(dead_code)]
 
 use crate::input::{read_int, read_line_trimmed};
 use rand::RngExt;
@@ -37,7 +33,6 @@ const CAVE: [[u32; 3]; 20] = [
     [13, 16, 19],
 ];
 
-// TODO: recursive. True if `target` appears in `values`.
 pub fn contains(values: &[u32], target: u32) -> bool {
     if values.is_empty() {
         false
@@ -48,7 +43,6 @@ pub fn contains(values: &[u32], target: u32) -> bool {
     }
 }
 
-// TODO: recursive. True if no value appears twice in `values`. Use `contains`.
 pub fn all_distinct(values: &[u32]) -> bool {
     if values.len() <= 1 {
         true
@@ -59,7 +53,6 @@ pub fn all_distinct(values: &[u32]) -> bool {
     }
 }
 
-// TODO: replace this `match` with a lookup in CAVE. It should return [u32; 3].
 pub fn exits(room: u32) -> [u32; 3] {
     assert!(room >= 1 && room <= ROOM_COUNT, "room {room} is not in the cave");
     CAVE[(room - 1) as usize]
@@ -234,11 +227,6 @@ mod tests {
 	    }
         }
     }
-
-    // TODO: at least three tests of your own:
-    //   one for `contains` (include the empty list),
-    //   one for `all_distinct` (a list with a repeat and a list without),
-    //   one for `exits` on a known room.
     #[test]
     fn contains_handles_empty_end_and_missing() {
         assert!(!contains(&[], 3));
